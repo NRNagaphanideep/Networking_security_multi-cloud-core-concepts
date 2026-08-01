@@ -1,4 +1,5 @@
 Phase 1: Linux & Shell Scripting Mastery – Comprehensive Documentation & Portfolio Notes
+
 Day 1–3: Linux OS Basics & Navigation
 Core Concepts & Commands
 pwd (Print Working Directory): Outputs the absolute path of the current directory you are operating in.
@@ -18,6 +19,7 @@ cp: Copies files and directories (use -r for recursive directory copying).
 mv: Moves or renames files and directories.
 
 rm: Removes files and directories (use -rf with extreme caution to force-delete directories recursively).
+
 
 Day 4–6: Permissions, Security, and User Management
 Core Concepts & Commands
@@ -56,6 +58,7 @@ useradd / usermod / userdel: Lifecycle management of system users.
 sudo: Grants authorized users administrative root privileges securely without logging in directly as the root user.
 
 
+
 Day 7–9: Text Processing, Editors, Pipes, and Redirection
 Core Concepts & Commands
 I/O Redirection & Pipes:
@@ -77,6 +80,7 @@ sed & awk: Advanced stream editing and pattern scanning tools for log parsing an
 find: Locates files and directories based on name, size, modification date, or permissions.
 
 Editors: nano (beginner-friendly terminal editor) and vim (advanced modal text editor for configuration file updates).
+
 
 Day 10–12: Shell Scripting (Bash) & Automation
 Core Concepts & Commands
@@ -101,8 +105,27 @@ Error Handling: Capturing exit statuses ($?) and implementing safeguards to prev
 Cron Jobs (crontab): Automated job scheduling utility using the 5-field cron syntax (Minute Hour Day Month Weekday) for recurring background tasks.
 
 
-Real-Time Scenarios Practiced (Hands-On Labs)
-1. Automated Disk Space Log Aggregator: Built a custom shell script to capture disk utilization metrics (df -h) and append timestamped logs into a dedicated storage file.
+Day 13: System Performance & Monitoring
+Core Concepts & Commands
+top / htop: Real-time, interactive monitoring utilities for tracking live CPU and RAM consumption by process.
+
+df -h: Displays available disk space across file systems in an easy-to-read human format.
+
+free -m: Reports total, used, and available system memory (RAM) in megabytes.
+
+ps & kill:
+
+ps aux: Snapshot of all running system processes.
+
+kill <PID> / kill -9 <PID>: Gracefully or forcefully terminates misbehaving or hung processes.
+
+ss -tuln: Modern socket statistics tool used to inspect active network connections and listening TCP/UDP ports.
+
+systemctl: Manages systemd services (status, start, stop, enable) to ensure core infrastructure applications run dependably.
+
+
+Real-Time Scenarios Practised (Hands-On Labs)
+1. Automated Disk Space Log Aggregator: Built a custom shell script to capture disk utilisation metrics (df -h) and append timestamped logs into a dedicated storage file.
 
 2. Real-Time Service Health Checker: Implemented conditional logic to verify whether critical system and networking services were active and operational.
 
