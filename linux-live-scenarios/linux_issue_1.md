@@ -1,4 +1,4 @@
-nux Troubleshooting Guide: Server Not Reachable or Unable to Connect
+Linux Troubleshooting Guide: Server Not Reachable or Unable to Connect
 
 This document outlines the step-by-step approach to troubleshooting a server that is unreachable or failing to connect, moving from network reachability down to application and firewall configuration.
 
