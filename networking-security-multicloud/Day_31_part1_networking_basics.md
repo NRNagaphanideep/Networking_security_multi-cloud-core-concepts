@@ -38,6 +38,7 @@ It is a conceptual framework created by the International Organization for Stand
 ---
 
 ## 3. Detailed Breakdown of the 7 OSI Layers
+``` text
 
 +-------------------------------------------------------------+
 | Layer 7: Application  (User Interface, Protocols)          |
@@ -48,7 +49,7 @@ It is a conceptual framework created by the International Organization for Stand
 | Layer 2: Data Link    (MAC Addresses, Frames, Switches)     |
 | Layer 1: Physical     (Bits 0/1, Wires, Cables, Wi-Fi)       |
 +-------------------------------------------------------------+
-
+```
 ---
 
 ### Layer 7: Application Layer
