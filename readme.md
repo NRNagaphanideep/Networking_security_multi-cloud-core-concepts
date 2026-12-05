@@ -1,57 +1,43 @@
-# Day 1: Linux Basics - Navigation
+Exit Codes ($?)
+Every Linux command returns a status number after execution to indicate whether it succeeded or failed.
 
-* pwd - Shows current folder path
-* ls - Lists files in current folder
-* mkdir - Creates a new folder
-* cd - Moves into a specific folder
-* touch - Creates a new empty file
+$?: Stores the exit code of the immediately preceding command.
 
----
+0 (Zero): Indicates the command executed successfully with no errors.
 
----
+Non-zero (e.g., 1, 2): Indicates the command encountered an error/failure.
 
-## 📅 Day 2: Linux File Management & Permissions
+5. Operators and Symbols Guide
+Important conditional operators and symbols used in shell scripting:
 
-### 1. File & Folder Management
-* `cp <source> <destination>` : To copy files from one place to another.
-  * *Example:* `cp readme.md readme_backup.md`
-* `mv <old_name> <new_name>` : To rename a file or move it to another folder.
-  * *Example:* `mv readme_backup.md day1_notes.md`
-* `rm <file_name>` : To permanently delete a file (Does not go to Trash).
-  * *Example:* `rm day1_notes.md`
+! (Exclamation Mark / Logical NOT):
 
-### 2. Linux File Permissions
-* Command to view permissions: `ls -l readme.md`
-* Output Format (e.g., `-rwxr-xr-x`):
-  * **Owner (First 3):** Permissions for the user who created the file (`rwx`).
-  * **Group (Middle 3):** Permissions for the team/group members (`r-x`).
-  * **Others (Last 3):** Permissions for all other users on the system (`r-x`).
-* Permission Types: `r` = Read, `w` = Write, `x` = Execute.
+Reverses a condition (means "NOT").
 
+Example: if [ ! -f "file.txt" ]; then means "if the file does NOT exist".
 
-### 3. Modifying Permissions (`chmod`)
-* **Symbolic Mode:** Uses letters to change permissions.
-  * *Example:* `chmod +x readme.md` (Adds execute permission).
-* **Numeric / Octal Mode:** Uses numbers where `r=4`, `w=2`, `x=1`, and `-=0`.
-  * *Example:* `chmod 755 readme.md` (Owner=rwx (7), Group=rx (5), Others=rx (5)).
-  * *Example:* `chmod 600 readme.md` (Owner=rw (6), Group/Others=none (0) - Used for private keys).
-* **Recursive Mode (`-R`):** Applies permissions to a folder and all its sub-folders/files simultaneously.
-  * *Example:* `sudo chmod -R 755 /path/to/folder`
+Comparison & File Test Operators:
 
-### 4. Modifying Ownership & Groups (`chown`, `chgrp`)
-* **Change Owner (`chown`):** Changes the user ownership of a file/folder.
-  * *Example:* `sudo chown root readme.md`
-* **Change Group (`chgrp`):** Changes the group ownership of a file/folder.
-  * *Example:* `sudo chgrp adm readme.md`
+-z: Checks if a variable is empty/zero length.
 
+-f: Checks if a file exists.
 
-### 5. Text Processing & Redirection
-* Redirection: > (overwrite), >> (append)
-* Grep: grep (search), -i (ignore case), -v (invert match)
-* `>` : Overwrites data into a file. (e.g., `echo "Hello" > file.txt`)
-* `>>` : Appends data to a file. (e.g., `echo "Next line" >> file.txt`)
-* `grep` : Searches for a specific pattern in a file or stream.
-* `grep -i` : Search ignoring case sensitivity.(ignore capital or small letters at the time of searching and give the output)
-* `grep -v` : Displays lines that do *not* contain the pattern.
-* `|` (Pipe) : Passes the output of one command as input to another.
-* *Example:* `ps aux | grep "root"` (Filters root processes from running processes).
+-d: Checks if a directory/folder exists.
+
+-ne (Not Equal): Checks if two numbers are not equal (e.g., [ $? -ne 0 ] means "if exit code is not equal to 0").
+
+-le (Less than or Equal to): Checks if a number is less than or equal to another (e.g., [ $COUNT -le 3 ]).
+
+Headlines of Real-Time Scenarios:-
+
+1. System Health & Log Monitoring Script
+
+Concepts Used: Arguments, Variables, Exit Codes ($?), If-Else, For Loop, and While Loop.
+
+Scenario: Checked user-provided service status using which and exit codes, automated log file backups using a loop, and simulated a server ping test using a counter.
+
+2. Digital Shopping / User Management Setup Script
+
+Concepts Used: Arguments, If-Else, For Loop, and While Loop.
+
+Scenario: Validated user inputs from the command line, automatically created multiple user directories (user1_folder, user2_folder, user3_folder) using a for loop, and tracked setup progress using a while loop.
